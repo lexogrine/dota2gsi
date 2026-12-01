@@ -32,6 +32,27 @@ GSI.on('data', dota2 => {
 app.listen(3000);
 ```
 
+## Item Catalog
+
+`getItem(name)` uses the checked-in `src/items.ts` catalog. Refreshed for Dota 7.42
+from <https://api.opendota.com/api/constants/items> on 2026-11-23 at 15:34 UTC:
+522 upstream items, 217 existing rows updated, 138 items added (including recipes),
+and 304 historical rows retained unchanged. The merged catalog has 827 rows;
+pre-existing duplicate IDs are preserved and updated consistently.
+
+Refresh with `node scripts/update-items.cjs` after installing development dependencies
+(Node.js 18+). It validates the HTTP response, nonempty catalog and costs before
+writing, preserves historical entries and ordering, escapes names, and reports counts
+and a SHA-256 of the normalized upstream name/origin/price rows. The snapshot hash is
+`1895a02ffebf72144be92cd41e09e87da0e65d3fa57ebca5664e8a1228d6a430`.
+Re-running against the same data makes no changes. Run `npm test` afterwards.
+
+OpenDota is a live, unversioned source, not a patch-pinned archive. Names use
+`dname || key`, and prices use `cost || 0`, including for recipes. Thus upstream
+missing display names remain internal keys, and missing costs become zero.
+Historical IDs remain available for replays, but current IDs use current prices,
+not match-date prices.
+
 ## Methods
 
 |Method|Description|Example|Returned objects|
