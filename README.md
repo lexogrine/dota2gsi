@@ -171,53 +171,50 @@ Beside that, DOTA2GSI implements standard Event Emitter interfaces.
 
 #### Neutral Items
 
+`neutral_items` contains the teams and tiers in the current packet. It is `null` when `neutralitems` is missing.
+
 |Property|Type|
 |---|---|
-|team2|`Team Neutral Items Tiers`|
-|team3|`Team Neutral Items Tiers`|
-|tier0|`Neutral Items Tier Summary`|
-|tier1|`Neutral Items Tier Summary`|
-|tier2|`Neutral Items Tier Summary`|
-|tier3|`Neutral Items Tier Summary`|
-|tier4|`Neutral Items Tier Summary`|
+|team2?|`TeamNeutralItems` (Radiant)|
+|team3?|`TeamNeutralItems` (Dire)|
+|tierN?|`NeutralItemsTierRaw`|
 
 #### Neutral Items Tier Summary
 |Property|Type|
 |---|---|
 |tier|`number`|
-|max_count|`number`|
 |drop_after_time|`number`|
+|madstone_required|`number`|
+|escalating_recraft_cost|`number`|
 
 #### Team Neutral Items Tiers
 
 |Property|Type|
 |---|---|
-|items_found|`number`|
-|tier0|`Neutral Items In Tier`|
-|tier1|`Neutral Items In Tier`|
-|tier2|`Neutral Items In Tier`|
-|tier3|`Neutral Items In Tier`|
-|tier4|`Neutral Items In Tier`|
+|items_found?|`number`|
+|tierN?|`NeutralItemsInTier`|
 
 #### Team Neutral Items in Tier
 
+Slots follow the team's players in numeric ID order. Players without a selected trinket leave a gap.
+
 |Property|Type|
 |---|---|
-|item0|`Single Neutral Item`|
-|item1|`Single Neutral Item`|
-|item2|`Single Neutral Item`|
-|item3|`Single Neutral Item`|
-|item4|`Single Neutral Item`|
-|completion_time|`number or null`|
+|itemN?|`NeutralItemInTier`|
 
 #### Single Neutral Item
+
+Each entry records a player's selection for that tier. Check `Player.items` for equipped items.
 
 |Property|Type|
 |---|---|
 |name|`string`|
 |tier|`number`|
-|state|`'stash' | 'unknown' | 'equipped'`|
-|player_id|`number or null`|
+|state|`'selected'`|
+|player_id|`number`|
+|level?|`number`|
+|enchantment_name?|`string`|
+|enchantment_level?|`number`|
 
 #### Team
 

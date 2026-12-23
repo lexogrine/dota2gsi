@@ -3,6 +3,14 @@ import type {
 	DirePlayerIds,
 	Dota2Raw,
 	HeroRaw,
+	NeutralItemChoiceRaw,
+	NeutralItemsInPlayerTierChoicesRaw,
+	NeutralItemsInPlayerTierRaw,
+	NeutralItemsInPlayerRaw,
+	TeamNeutralItemsRaw,
+	NeutralItemsTierRaw,
+	NeutralItemsRaw,
+	TierIds,
 	PlayerKey,
 	PlayerKeys,
 	GSIEvent,
@@ -37,6 +45,9 @@ import type {
 	TeamDraft,
 	Wearable,
 	WearableType,
+	NeutralItemInTier,
+	NeutralItemsInTier,
+	TeamNeutralItems,
 	NeutralItems
 } from './parsed';
 import { parseBuilding, parseDraft, parseMap, parseNeutralItems, parseOutposts, parsePlayer } from './utils';
@@ -220,9 +231,7 @@ class DOTA2GSI {
 			player: players.find(player => player.hero && player.hero.selected_unit) || null,
 			buildings: rawBuildings.map(entry => parseBuilding(entry.id, entry.building)),
 			roshan: rawGSI.roshan ? rawGSI.roshan : null,
-			neutral_items:
-				parseNeutralItems(rawGSI.map.game_time, rawGSI.neutralitems, this.last?.neutral_items || undefined) ||
-				null,
+			neutral_items: parseNeutralItems(rawGSI.neutralitems) || null,
 			events: rawGSI.events ? rawGSI.events : null,
 			outposts: parseOutposts(rawGSI.minimap),
 			draft: {
@@ -306,6 +315,17 @@ export type {
 	TeamExtension,
 	Hero,
 	HeroRaw,
+	TierIds,
+	NeutralItemChoiceRaw,
+	NeutralItemsInPlayerTierChoicesRaw,
+	NeutralItemsInPlayerTierRaw,
+	NeutralItemsInPlayerRaw,
+	TeamNeutralItemsRaw,
+	NeutralItemsTierRaw,
+	NeutralItemsRaw,
+	NeutralItemInTier,
+	NeutralItemsInTier,
+	TeamNeutralItems,
 	NeutralItems,
 	PlayerKeys,
 	PlayerKey,
